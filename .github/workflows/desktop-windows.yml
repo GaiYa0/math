@@ -1,5 +1,8 @@
-# 在 Windows 上一键产出 NSIS 安装包与便携版 .exe（需在仓库已具备可构建 WASM 的 Rust 工具链）
+# 在 Windows 上一键产出 NSIS 安装包与便携版 .exe，并上传到 GitHub Releases（标签 desktop-latest）
 name: Desktop Windows
+
+permissions:
+  contents: write
 
 on:
   workflow_dispatch:
@@ -11,6 +14,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -41,3 +46,32 @@ jobs:
           name: curvature-desktop-windows-x64
           path: |
             release/*.exe
+
+      - name: Point desktop-latest tag at current commit
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f desktop-latest
+          git push origin "refs/tags/desktop-latest" --force
+
+      - name: Publish Release on GitHub
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop-latest
+          name: CurvatureSpace Windows（desktop-latest）
+          prerelease: true
+          generate_release_notes: false
+          body: |
+            **Windows x64** 自动构建（Electron / electron-builder）。
+
+            | 文件类型 | 说明 |
+            |----------|------|
+            | `*Setup*.exe` | NSIS 安装程序（可选安装目录） |
+            | `*Portable*.exe` | 便携版，解压即用 |
+
+            - 提交：`${{ github.sha }}`
+            - 运行：[workflow #${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})
+          files: release/*.exe
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -27,7 +27,16 @@ Rust/WebAssembly 数学内核 + TypeScript/Vite 沉浸式前端：滚动叙事�
   git remote add origin https://github.com/GaiYa0/math.git
   git push -u origin main
   ```
-- **在 GitHub 上生成 `.exe`**：打开 Actions → **Desktop Windows**，手动运行 workflow；或在 `main` 推送后自动构建。产物在 Artifacts 中为 `curvature-desktop-windows-x64`（含 NSIS 安装程序与 portable exe）。
+- **在 GitHub 上直接下载安装包（推荐）**  
+  1. 向 **`main`** 推送代码，或打开 **Actions → Desktop Windows → Run workflow** 手动跑一次。  
+  2. 等待 workflow 成功后，打开 **[Releases](https://github.com/GaiYa0/math/releases)**，找到 **`desktop-latest`**（预发布）。  
+  3. 在 **Assets** 中下载：  
+     - **`CurvatureSpace Setup … .exe`**：安装版（NSIS）  
+     - **`CurvatureSpace … Portable … .exe`**：便携版  
+
+  > 若报错「无法写入仓库」，请到仓库 **Settings → Actions → General → Workflow permissions**，勾选 **Read and write permissions**，保存后再运行 workflow。
+
+- **备选：从 Actions 工件下载**：同一 workflow 仍会上传 Artifact **`curvature-desktop-windows-x64`**（保留期有限，不如 Releases 稳定）。
 - **在本地 Windows 打包**：安装 Node 22、Rust、`wasm-pack`，克隆仓库后执行 `npm ci`、`npm run desktop:pack`，输出在 `release/`。
 
 ## 课程提交
