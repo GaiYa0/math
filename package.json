@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "description": "曲率的本质 — Trunk + WASM + TypeScript 工程宿主（Phase 1）",
+  "author": "Curvature Space contributors",
   "main": "electron/main.mjs",
   "scripts": {
     "setup": "bash scripts/setup.sh",
@@ -30,8 +31,8 @@
     "final-build": "bash scripts/final-build.sh",
     "export-release": "bash scripts/export-release.sh",
     "desktop:start": "npm run vite:build && electron .",
-    "desktop:pack": "npm run wasm && npm run vite:build && electron-builder --win --x64",
-    "desktop:pack:mac": "npm run wasm && npm run vite:build && electron-builder --mac --x64"
+    "desktop:pack": "npm run wasm && npm run vite:build && electron-builder --win --x64 --publish never",
+    "desktop:pack:mac": "npm run wasm && npm run vite:build && electron-builder --mac --x64 --publish never"
   },
   "build": {
     "appId": "space.curvature.desktop",
@@ -68,7 +69,8 @@
       "target": [
         "dmg"
       ]
-    }
+    },
+    "publish": null
   },
   "devDependencies": {
     "@types/node": "22.15.21",
