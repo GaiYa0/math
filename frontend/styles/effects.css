@@ -1,0 +1,49 @@
+@import './variables.css';
+
+/* 低强度辉光、柔和阴影 —— 禁止高饱和霓虹堆叠 */
+.cs-fx-glow-border {
+  box-shadow:
+    var(--cs-shadow-inner-glow),
+    0 0 0 1px rgba(120, 200, 255, 0.08),
+    var(--cs-glow-soft);
+}
+
+.cs-fx-hover-lift {
+  transition:
+    transform var(--cs-duration-mid) var(--cs-ease-spring),
+    box-shadow var(--cs-duration-mid) var(--cs-ease-out-expo),
+    border-color var(--cs-duration-fast) ease;
+}
+
+.cs-fx-hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--cs-shadow-lift), var(--cs-glow-soft);
+  border-color: var(--cs-line-focus);
+}
+
+.cs-fx-chip {
+  border-radius: var(--cs-radius-pill);
+  background: rgba(22, 38, 68, 0.55);
+  border: 1px solid var(--cs-line-hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.cs-fx-scanline-subtle {
+  position: relative;
+  overflow: hidden;
+}
+
+.cs-fx-scanline-subtle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.015) 2px,
+    rgba(255, 255, 255, 0.015) 3px
+  );
+  pointer-events: none;
+  opacity: 0.35;
+}

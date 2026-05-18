@@ -1,0 +1,18 @@
+# Trunk 主构建入口。
+# 使用：`cd <repo-root> && trunk serve` 或 `./scripts/dev.sh`
+[build]
+target = "frontend/index.html"
+release = true
+dist = "dist"
+public_url = "/"
+# 稳定 WASM/JS 文件名，便于 Trunk 内置脚本按固定路径 `import('./curvature_space.js')` 加载。
+filehash = false
+
+[watch]
+watch = ["src", "frontend/scripts", "frontend/styles", "frontend/assets", "frontend/shaders"]
+
+[tools]
+# wasm-bindgen CLI 版本与 Cargo wasm-bindgen 对齐；升级时请同步 Cargo.toml
+wasm_bindgen_version = "0.2.121"
+# 未全局安装 wasm-opt/binaryen 时保持 false；安装后可改为 true 以缩小 wasm 体积
+wasm_opt = false

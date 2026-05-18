@@ -1,0 +1,8 @@
+.space-section[data-chapter] {
+  scroll-margin-top: 20vh;
+}
+
+.space-section.in-view {
+  outline: 1px dashed rgba(110, 181, 255, 0.15);
+  outline-offset: -4px;
+}

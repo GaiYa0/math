@@ -1,0 +1,66 @@
+@import './variables.css';
+@import './theme.css';
+
+/* 数学标题 / 正文 / 公式容器（KaTeX 皮肤统一） */
+.cs-type-display {
+  margin: 0;
+  font-family: var(--cs-font-sans);
+  font-weight: 650;
+  font-size: var(--cs-text-display);
+  letter-spacing: var(--cs-tracking-math);
+  line-height: var(--cs-leading-tight);
+  color: var(--cs-text-heading);
+  text-shadow: var(--cs-glow-soft);
+}
+
+.cs-type-title {
+  margin: 0;
+  font-family: var(--cs-font-sans);
+  font-weight: 600;
+  font-size: var(--cs-text-2xl);
+  letter-spacing: var(--cs-tracking-wide);
+  text-transform: uppercase;
+  color: var(--cs-text-heading);
+}
+
+.cs-type-body {
+  margin: 0;
+  font-family: var(--cs-font-sans);
+  font-size: var(--cs-text-md);
+  line-height: var(--cs-leading-normal);
+  color: var(--cs-text-body);
+}
+
+.cs-type-caption {
+  margin: 0;
+  font-family: var(--cs-font-mono);
+  font-size: var(--cs-text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cs-text-dim);
+}
+
+.cs-type-mono-readout {
+  font-family: var(--cs-font-mono);
+  font-size: var(--cs-text-sm);
+  color: rgba(200, 230, 255, 0.9);
+}
+
+/* KaTeX：压低饱和度，融入深蓝空间 */
+.cs-katex-block {
+  padding: var(--cs-space-3) var(--cs-space-4);
+  border-radius: var(--cs-radius-md);
+  background: linear-gradient(145deg, rgba(28, 46, 82, 0.55), rgba(12, 18, 34, 0.42));
+  border: 1px solid var(--cs-line-hairline);
+  box-shadow: var(--cs-shadow-inner-glow);
+}
+
+.cs-katex-block .katex {
+  font-size: 1.05em;
+  color: rgba(230, 242, 255, 0.95);
+}
+
+.cs-katex-block .katex .mord,
+.cs-katex-block .katex .mop {
+  color: inherit;
+}

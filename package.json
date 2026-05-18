@@ -1,0 +1,91 @@
+{
+  "name": "curvature-space-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "曲率的本质 — Trunk + WASM + TypeScript 工程宿主（Phase 1）",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "dev": "bash scripts/dev.sh",
+    "build": "bash scripts/build.sh",
+    "preview": "bash scripts/preview.sh",
+    "wasm": "bash scripts/build-wasm.sh release",
+    "wasm:debug": "bash scripts/build-wasm.sh debug",
+    "vite:dev": "npx vite --config frontend/vite.config.ts",
+    "vite:build": "npx vite build --config frontend/vite.config.ts",
+    "build:trunk-host": "npx vite build --config frontend/vite.host.config.ts",
+    "clean": "npm-run-all -s clean:dist clean:wasm clean:target",
+    "clean:dist": "rimraf dist frontend/dist frontend/dist-trunk",
+    "clean:wasm": "rimraf frontend/pkg-wasm",
+    "clean:target": "rimraf target",
+    "check": "npm-run-all -s check:rust check:types check:vite",
+    "check:rust": "cargo check --target wasm32-unknown-unknown --lib",
+    "check:types": "tsc --noEmit -p tsconfig.json",
+    "check:vite": "npx vite build --config frontend/vite.config.ts",
+    "test": "vitest run --config vitest.config.ts",
+    "test:watch": "vitest --config vitest.config.ts",
+    "audit:final": "tsx frontend/audit/cli/run-final-audit.ts",
+    "final-check": "bash scripts/final-check.sh",
+    "final-build": "bash scripts/final-build.sh",
+    "export-release": "bash scripts/export-release.sh",
+    "desktop:start": "npm run vite:build && electron .",
+    "desktop:pack": "npm run wasm && npm run vite:build && electron-builder --win --x64",
+    "desktop:pack:mac": "npm run wasm && npm run vite:build && electron-builder --mac --x64"
+  },
+  "build": {
+    "appId": "space.curvature.desktop",
+    "productName": "CurvatureSpace",
+    "copyright": "Copyright © contributors",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/dist/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "asarUnpack": [
+      "frontend/dist/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [
+        "dmg"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@types/node": "22.15.21",
+    "npm-run-all": "4.1.5",
+    "rimraf": "6.0.1",
+    "tsx": "4.19.4",
+    "typescript": "5.8.3",
+    "vite": "6.3.5",
+    "vitest": "3.2.4",
+    "electron": "^34.1.1",
+    "electron-builder": "^25.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "katex": "^0.16.45",
+    "sirv": "^3.0.2"
+  }
+}

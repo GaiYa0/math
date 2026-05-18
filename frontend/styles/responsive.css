@@ -1,0 +1,10 @@
+/**
+ * responsive：桌面优先；移动端保留可读性与触控命中裕量。
+ */
+@import './variables.css';
+
+@media (max-width: 720px) {
+  :root {
+    --cs-radius-panel: 10px;
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "nodes": [
+    { "id": "n-def", "label": "曲率定义", "chapter": "intuition" },
+    { "id": "n-bezier", "label": "Bézier 与 hodograph", "chapter": "lab" },
+    { "id": "n-kappa", "label": "κ 与密切圆", "chapter": "analysis" },
+    { "id": "n-frenet", "label": "Frenet 标架", "chapter": "frenet" },
+    { "id": "n-app", "label": "速度 · 道路 · 轨道", "chapter": "application" },
+    { "id": "n-graph", "label": "知识拓扑", "chapter": "graph" },
+    { "id": "n-quiz", "label": "自测节点", "chapter": "quiz" }
+  ],
+  "edges": [
+    ["n-def", "n-bezier"],
+    ["n-bezier", "n-kappa"],
+    ["n-kappa", "n-frenet"],
+    ["n-frenet", "n-app"],
+    ["n-app", "n-graph"],
+    ["n-graph", "n-quiz"]
+  ]
+}

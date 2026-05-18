@@ -1,0 +1,99 @@
+/* ============================================================
+   Curvature Space — Design Tokens（Phase 6）
+   色彩 / 间距 / 字体 / 动效 / 模糊 / 圆角 / z-index
+   ============================================================ */
+
+:root {
+  /* —— Color primitives —— */
+  --cs-c-navy-950: #04060d;
+  --cs-c-navy-900: #070b14;
+  --cs-c-navy-850: #0a101f;
+  --cs-c-navy-800: #0e1628;
+  --cs-c-indigo-700: #162544;
+  --cs-c-indigo-600: #1e335e;
+  --cs-c-violet-600: #5c4bb3;
+  --cs-c-violet-500: #7b6bff;
+  --cs-c-cyan-500: #4fdfff;
+  --cs-c-cyan-400: #6eb5ff;
+  --cs-c-heat-500: #ffb47d;
+  --cs-c-heat-400: #ff9a5c;
+
+  /* Glass & stroke */
+  --cs-c-glass-720: rgba(18, 28, 48, 0.72);
+  --cs-c-glass-560: rgba(14, 22, 40, 0.56);
+  --cs-c-stroke-subtle: rgba(120, 200, 255, 0.14);
+  --cs-c-stroke-strong: rgba(140, 220, 255, 0.32);
+
+  /* —— Spacing scale (4px grid) —— */
+  --cs-space-0: 0;
+  --cs-space-1: 4px;
+  --cs-space-2: 8px;
+  --cs-space-3: 12px;
+  --cs-space-4: 16px;
+  --cs-space-5: 20px;
+  --cs-space-6: 24px;
+  --cs-space-8: 32px;
+  --cs-space-10: 40px;
+  --cs-space-12: 48px;
+  --cs-space-16: 64px;
+
+  /* —— Typography scale —— */
+  --cs-font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --cs-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --cs-text-xs: 0.72rem;
+  --cs-text-sm: 0.82rem;
+  --cs-text-md: 0.94rem;
+  --cs-text-lg: 1.05rem;
+  --cs-text-xl: 1.25rem;
+  --cs-text-2xl: clamp(1.45rem, 2.6vw, 2rem);
+  --cs-text-display: clamp(1.85rem, 4vw, 2.85rem);
+  --cs-leading-tight: 1.15;
+  --cs-leading-normal: 1.45;
+  --cs-tracking-wide: 0.08em;
+  --cs-tracking-math: 0.04em;
+
+  /* —— Radii —— */
+  --cs-radius-sm: 8px;
+  --cs-radius-md: 12px;
+  --cs-radius-lg: 16px;
+  --cs-radius-pill: 999px;
+
+  /* —— Blur tokens —— */
+  --cs-blur-none: 0px;
+  --cs-blur-sm: 8px;
+  --cs-blur-md: 14px;
+  --cs-blur-lg: 22px;
+
+  /* —— Shadows（克制，非霓虹） —— */
+  --cs-shadow-rest: 0 10px 38px rgba(0, 0, 0, 0.42);
+  --cs-shadow-lift: 0 18px 52px rgba(0, 0, 0, 0.52);
+  --cs-shadow-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* —— Motion tokens —— */
+  --cs-motion-global: 1;
+  --cs-glow-intensity: 1;
+  --cs-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --cs-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --cs-duration-fast: 140ms;
+  --cs-duration-mid: 280ms;
+  --cs-duration-slow: 520ms;
+
+  /* —— Z-index system —— */
+  --cs-z-base: 0;
+  --cs-z-canvas: 1;
+  --cs-z-scene-chrome: 8;
+  --cs-z-ui: 20;
+  --cs-z-hud: 25;
+  --cs-z-dock: 28;
+  --cs-z-overlay: 36;
+  --cs-z-tooltip: 44;
+  --cs-z-modal: 52;
+
+  /* Legacy aliases（兼容早期 Phase） */
+  --cs-space-bg-deep: var(--cs-c-navy-900);
+  --cs-space-bg-mid: var(--cs-c-navy-850);
+  --cs-accent-cool: var(--cs-c-cyan-400);
+  --cs-accent-violet: var(--cs-c-violet-500);
+  --cs-text-primary: #e8eef8;
+  --cs-text-muted: rgba(232, 238, 248, 0.72);
+}

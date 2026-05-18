@@ -1,0 +1,193 @@
+@import './variables.css';
+
+/* 布局：HUD / Dock / Overlay 栅格与安全区 */
+.cs-ui-safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.cs-ui-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.cs-layout-hud-rail {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + var(--cs-space-8) + 44px);
+  left: var(--cs-space-4);
+  bottom: auto;
+  width: min(300px, 86vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-3);
+  pointer-events: none;
+  z-index: var(--cs-z-hud);
+}
+
+.cs-layout-hud-rail > * {
+  pointer-events: auto;
+}
+
+/* 左侧合并 HUD：单面板 + 折叠 */
+.cs-hud-unified {
+  display: flex;
+  flex-direction: column;
+  max-height: min(78vh, 900px);
+  overflow: hidden;
+}
+
+.cs-hud-unified__handle {
+  flex-shrink: 0;
+  padding: var(--cs-space-2) var(--cs-space-3);
+  border-bottom: 1px solid var(--cs-line-hairline);
+}
+
+.cs-hud-unified__handle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cs-space-2);
+}
+
+.cs-hud-unified__handle-row--secondary {
+  margin-top: var(--cs-space-2);
+  justify-content: flex-start;
+}
+
+.cs-hud-unified__handle-row--secondary .cs-ui-toggle {
+  flex-wrap: wrap;
+}
+
+.cs-hud-unified__title {
+  font-size: var(--cs-text-sm);
+  letter-spacing: 0.1em;
+}
+
+.cs-hud-unified__collapse-btn {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: var(--cs-text-xs);
+}
+
+.cs-hud-unified__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.cs-hud-unified[data-cs-left-hud-collapsed='true'] .cs-hud-unified__body {
+  display: none;
+}
+
+.cs-hud-unified[data-cs-left-hud-collapsed='true'] .cs-hud-unified__handle {
+  border-bottom: none;
+}
+
+/* HUD 内分段（原多面板合并） */
+.cs-hud-section {
+  padding: var(--cs-space-3) var(--cs-space-4);
+  font-size: var(--cs-text-xs);
+}
+
+.cs-hud-section + .cs-hud-section {
+  border-top: 1px solid var(--cs-line-hairline);
+}
+
+.cs-hud-section__head {
+  margin-bottom: var(--cs-space-2);
+}
+
+.cs-hud-section__body {
+  margin: 0;
+}
+
+.cs-layout-hud-right {
+  position: absolute;
+  top: var(--cs-space-8);
+  right: var(--cs-space-4);
+  width: min(280px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-3);
+  pointer-events: none;
+  z-index: var(--cs-z-hud);
+}
+
+.cs-layout-hud-right > * {
+  pointer-events: auto;
+}
+
+.cs-layout-dock {
+  position: absolute;
+  left: 50%;
+  bottom: var(--cs-space-6);
+  transform: translateX(-50%);
+  width: min(560px, calc(100vw - var(--cs-space-8)));
+  z-index: var(--cs-z-dock);
+  pointer-events: none;
+}
+
+.cs-layout-dock > * {
+  pointer-events: auto;
+}
+
+/* 参数坞：收起后仅保留顶部把手条，露出画布中心区 */
+.cs-layout-dock__handle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cs-space-3);
+  padding: var(--cs-space-2) var(--cs-space-4);
+  margin-bottom: var(--cs-space-3);
+}
+
+.cs-layout-dock__handle-title {
+  font-size: var(--cs-text-sm);
+  letter-spacing: 0.12em;
+}
+
+.cs-layout-dock__toggle {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: var(--cs-text-xs);
+}
+
+.cs-layout-dock[data-cs-dock-collapsed='true'] .cs-layout-dock__stack {
+  display: none !important;
+}
+
+.cs-layout-dock[data-cs-dock-collapsed='true'] .cs-layout-dock__handle {
+  margin-bottom: 0;
+}
+
+.cs-layout-nav-cluster {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--cs-z-ui);
+}
+
+.cs-panel-shell {
+  border-radius: var(--cs-radius-lg);
+  background: var(--cs-bg-elevated);
+  border: 1px solid var(--cs-line-hairline);
+  box-shadow: var(--cs-shadow-rest), var(--cs-glow-ring);
+  backdrop-filter: blur(var(--cs-blur-md));
+  -webkit-backdrop-filter: blur(var(--cs-blur-md));
+}
+
+:root[data-cs-density='compact'] .cs-panel-shell {
+  backdrop-filter: blur(var(--cs-blur-sm));
+  -webkit-backdrop-filter: blur(var(--cs-blur-sm));
+}
+
+.cs-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--cs-space-3) var(--cs-space-4);
+  border-bottom: 1px solid var(--cs-line-hairline);
+}
+
+.cs-panel-body {
+  padding: var(--cs-space-4);
+}

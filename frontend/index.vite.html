@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0e17" />
+    <meta name="cs-wasm-entry" content="/pkg-wasm/curvature_space.js" />
+    <title>曲率的本质 — 宿主（Vite）</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='4' y='24' font-size='22' fill='%236eb5ff'%3Eκ%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/styles/base.css" />
+    <link rel="stylesheet" href="/styles/host-shell.css" />
+  </head>
+  <body class="cs-theme-root">
+    <div id="cs-root">
+      <div id="cs-space-stage">
+        <div id="cs-canvas-stack"></div>
+      </div>
+      <div id="cs-scene-root"></div>
+      <div id="cs-ui-root"></div>
+      <div id="cs-overlay-root"></div>
+    </div>
+    <script type="module" src="/scripts/bootstrap.ts"></script>
+  </body>
+</html>

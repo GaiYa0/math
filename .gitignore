@@ -1,0 +1,11 @@
+/target/
+/dist/
+/frontend/dist-trunk/
+/frontend/dist/
+/frontend/pkg-wasm/
+/node_modules/
+/frontend/node_modules/
+*.wasm.map
+.DS_Store
+*.log
+/release/

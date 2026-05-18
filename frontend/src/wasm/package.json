@@ -1,0 +1,16 @@
+{
+  "name": "math-wasm",
+  "type": "module",
+  "version": "0.1.0",
+  "license": "MIT OR Apache-2.0",
+  "files": [
+    "math_wasm_bg.wasm",
+    "math_wasm.js",
+    "math_wasm.d.ts"
+  ],
+  "main": "math_wasm.js",
+  "types": "math_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

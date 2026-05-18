@@ -1,0 +1,615 @@
+@import './variables.css';
+
+/* ========== Phase 6 · 数学空间 UI 组件（GPU transform / opacity 优先） ========== */
+
+/* —— Intro —— */
+.cs-intro-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--cs-z-modal);
+  pointer-events: auto;
+  background: radial-gradient(
+      ellipse 80% 60% at 50% 40%,
+      rgba(28, 48, 88, 0.72),
+      rgba(8, 12, 24, 0.94)
+    )
+    rgba(6, 10, 20, 0.55);
+  backdrop-filter: blur(var(--cs-blur-sm));
+  -webkit-backdrop-filter: blur(var(--cs-blur-sm));
+}
+
+:root[data-cs-density='compact'] .cs-intro-overlay {
+  backdrop-filter: blur(var(--cs-blur-none));
+  -webkit-backdrop-filter: blur(var(--cs-blur-none));
+}
+
+.cs-intro-overlay__panel {
+  width: min(440px, 92vw);
+  padding: var(--cs-space-6);
+}
+
+.cs-katex-block {
+  overflow-x: auto;
+  padding: var(--cs-space-3);
+  border-radius: var(--cs-radius-md);
+  background: rgba(14, 24, 44, 0.42);
+  border: 1px solid var(--cs-line-hairline);
+}
+
+.cs-katex-block .katex {
+  color: var(--cs-text-primary);
+}
+
+/* —— Guide —— */
+.cs-guide-overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: var(--cs-space-8);
+  padding-bottom: calc(var(--cs-space-10) + env(safe-area-inset-bottom, 0px));
+  pointer-events: auto;
+  z-index: calc(var(--cs-z-modal) - 2);
+}
+
+.cs-guide-overlay__card {
+  width: min(400px, 94vw);
+  padding: var(--cs-space-5);
+}
+
+/* —— Buttons —— */
+.cs-ui-btn {
+  appearance: none;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: var(--cs-radius-md);
+  border: 1px solid var(--cs-line-hairline);
+  background: rgba(18, 32, 56, 0.72);
+  color: var(--cs-text-primary);
+  font-size: var(--cs-text-sm);
+  transition:
+    border-color var(--cs-duration-fast) ease,
+    background var(--cs-duration-fast) ease,
+    transform var(--cs-duration-mid) var(--cs-ease-spring),
+    box-shadow var(--cs-duration-mid) ease;
+}
+
+.cs-ui-btn:hover {
+  border-color: var(--cs-line-focus);
+  transform: translateY(-1px);
+  box-shadow: var(--cs-shadow-rest), var(--cs-glow-soft);
+}
+
+.cs-ui-btn:active {
+  transform: translateY(0);
+}
+
+.cs-ui-btn--ghost {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.cs-ui-btn--ghost:hover {
+  border-color: rgba(140, 210, 255, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.cs-ui-btn--primary {
+  border-color: rgba(110, 200, 255, 0.45);
+  background: linear-gradient(165deg, rgba(52, 88, 140, 0.92), rgba(28, 48, 86, 0.94));
+}
+
+/* —— Slider —— */
+.cs-ui-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+}
+
+.cs-ui-slider__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--cs-space-3);
+}
+
+.cs-ui-slider__track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(24, 40, 68, 0.85);
+  border: 1px solid rgba(100, 170, 230, 0.18);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.cs-ui-slider__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 120ms var(--cs-ease-out-expo);
+  background: linear-gradient(90deg, rgba(70, 140, 220, 0.88), rgba(150, 110, 240, 0.82));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* —— Toggle —— */
+.cs-ui-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--cs-space-3);
+}
+
+.cs-ui-toggle input[type='checkbox'] {
+  accent-color: rgba(120, 200, 255, 0.95);
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* —— Math input —— */
+.cs-ui-math-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+}
+
+.cs-ui-math-input label {
+  font-size: var(--cs-text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cs-text-muted);
+}
+
+.cs-ui-math-input textarea {
+  resize: vertical;
+  min-height: 44px;
+  padding: var(--cs-space-3);
+  border-radius: var(--cs-radius-md);
+  border: 1px solid var(--cs-line-hairline);
+  background: rgba(12, 22, 40, 0.78);
+  color: var(--cs-text-primary);
+  font-family: var(--cs-font-mono);
+  font-size: var(--cs-text-sm);
+}
+
+.cs-ui-math-input textarea:focus {
+  outline: none;
+  border-color: var(--cs-line-focus);
+  box-shadow: 0 0 0 2px rgba(100, 190, 255, 0.12);
+}
+
+/* —— Parameter dock shell —— */
+.cs-parameter-panel .cs-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-4);
+}
+
+/* —— Tooltip —— */
+.cs-tooltip {
+  max-width: min(280px, 88vw);
+  color: var(--cs-text-primary);
+  line-height: 1.45;
+}
+
+.cs-math-tip {
+  font-weight: 600;
+  color: rgba(160, 220, 255, 0.95);
+}
+
+/* —— Modal —— */
+.cs-modal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: var(--cs-z-modal);
+}
+
+.cs-modal[data-open='true'] {
+  pointer-events: auto;
+}
+
+.cs-modal__panel {
+  width: min(480px, 92vw);
+  padding: var(--cs-space-6);
+}
+
+/* —— Progress —— */
+.cs-progress-indicator {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+}
+
+.cs-progress-indicator__track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(56, 82, 118, 0.38);
+  overflow: hidden;
+}
+
+.cs-progress-indicator__fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  transition: transform 260ms var(--cs-ease-out-expo);
+  background: linear-gradient(90deg, rgba(74, 168, 240, 0.92), rgba(170, 132, 242, 0.88));
+}
+
+.cs-progress-indicator__caption {
+  text-align: center;
+}
+
+/* —— Section nav —— */
+.cs-section-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+  padding: var(--cs-space-3);
+}
+
+.cs-section-nav__btn {
+  appearance: none;
+  cursor: pointer;
+  border-radius: var(--cs-radius-md);
+  border: 1px solid transparent;
+  padding: 8px 14px;
+  font-size: var(--cs-text-sm);
+  color: rgba(196, 218, 246, 0.82);
+  background: rgba(18, 30, 52, 0.42);
+  transition:
+    border-color var(--cs-duration-fast) ease,
+    background var(--cs-duration-fast) ease,
+    transform var(--cs-duration-mid) var(--cs-ease-spring);
+}
+
+.cs-section-nav__btn:hover {
+  border-color: rgba(120, 200, 255, 0.28);
+  transform: translateX(-3px);
+}
+
+.cs-section-nav__btn[data-active='true'] {
+  border-color: rgba(140, 220, 255, 0.45);
+  background: rgba(40, 72, 112, 0.72);
+  color: rgba(232, 246, 255, 0.96);
+}
+
+/* —— Floating menu —— */
+.cs-float-menu {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: var(--cs-space-2);
+}
+
+.cs-float-menu__fab {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.cs-float-menu__sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-2);
+  padding: var(--cs-space-3);
+  min-width: 140px;
+}
+
+.cs-float-menu__link {
+  appearance: none;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--cs-radius-sm);
+  padding: 10px 12px;
+  text-align: left;
+  font-size: var(--cs-text-sm);
+  color: rgba(210, 230, 252, 0.92);
+  background: rgba(20, 34, 58, 0.48);
+  transition: background var(--cs-duration-fast) ease;
+}
+
+.cs-float-menu__link:hover {
+  background: rgba(52, 88, 132, 0.62);
+}
+
+/* —— HUD panels（嵌入 .cs-hud-section 时由内层 padding 负责） —— */
+.cs-hud-fps,
+.cs-hud-math,
+.cs-hud-inspector,
+.cs-hud-debug {
+  font-size: var(--cs-text-xs);
+}
+
+.cs-hud-fps {
+  font-family: var(--cs-font-mono);
+  color: rgba(176, 210, 242, 0.88);
+}
+
+.cs-hud-math dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--cs-space-1) var(--cs-space-3);
+}
+
+.cs-hud-math dt {
+  opacity: 0.72;
+}
+
+.cs-hud-inspector__body {
+  margin: 0;
+  font-family: var(--cs-font-mono);
+  font-size: 0.72rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: rgba(186, 214, 246, 0.85);
+}
+
+/* —— Graph ribbon（图谱 HUD） —— */
+.cs-graph-ribbon {
+  border-radius: var(--cs-radius-md);
+  color: rgba(198, 222, 248, 0.92);
+  line-height: 1.5;
+}
+
+/* Knowledge graph 画布标签保留层级 */
+.cs-graph-hud {
+  position: absolute;
+  left: 8%;
+  bottom: 14%;
+  pointer-events: none;
+  transition:
+    opacity var(--cs-duration-mid) var(--cs-ease-out-expo),
+    transform var(--cs-duration-slow) var(--cs-ease-spring);
+}
+
+/* —— Phase 7 · 学习幕 / 挑战幕 —— */
+.cs-learning-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: auto;
+  padding: var(--cs-space-6);
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cs-challenge-scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  padding: var(--cs-space-6);
+}
+
+.cs-learning-scene__panel,
+.cs-challenge-scene__panel {
+  width: min(720px, 96vw);
+  pointer-events: auto;
+}
+
+.cs-learning-scene__body {
+  padding-bottom: var(--cs-space-4);
+}
+
+.cs-learning-scene__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-3);
+  min-width: 0;
+}
+
+.cs-learning-scene__title {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+  line-height: 1.25;
+}
+
+.cs-learning-scene__bodytext {
+  margin: 0;
+  line-height: 1.58;
+}
+
+.cs-learning-scene__stepmeta {
+  opacity: 0.82;
+  line-height: 1.45;
+}
+
+.cs-learning-scene__progress {
+  width: 100%;
+  height: 6px;
+  accent-color: rgba(120, 200, 255, 0.85);
+}
+
+.cs-learning-scene__katex {
+  margin: 0;
+}
+
+.cs-learning-scene__deepdive {
+  border-radius: var(--cs-radius-md, 10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: var(--cs-space-2) var(--cs-space-3);
+  background: rgba(4, 12, 28, 0.35);
+}
+
+.cs-learning-scene__deepdive summary {
+  cursor: pointer;
+  user-select: none;
+}
+
+.cs-learning-scene__deepdive [data-deep] {
+  max-height: min(240px, 42vh);
+  overflow-y: auto;
+  margin: var(--cs-space-2) 0 0;
+  padding-right: 4px;
+  line-height: 1.55;
+}
+
+.cs-learning-scene__demo {
+  border-radius: var(--cs-radius-md, 10px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.cs-learning-scene__demo .cs-learning-demo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cs-learning-scene__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cs-learning-scene__links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.cs-learning-scene__links-label {
+  opacity: 0.72;
+}
+
+.cs-learning-scene__links-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cs-hud-learning__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cs-space-1);
+}
+
+/* —— 阅读文档叠加层 —— */
+.cs-doc-launcher-wrap {
+  position: absolute;
+  left: 18px;
+  top: max(12px, env(safe-area-inset-top, 0px));
+  z-index: var(--cs-z-ui);
+  pointer-events: auto;
+}
+
+.cs-doc-launcher {
+  padding: 8px 14px;
+  font-size: var(--cs-text-xs);
+  cursor: pointer;
+}
+
+.cs-doc-reader {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: var(--cs-z-modal);
+}
+
+.cs-doc-reader__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  padding: 0;
+  margin: 0;
+  background: rgba(4, 8, 18, 0.62);
+  cursor: pointer;
+}
+
+.cs-doc-reader__panel {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 94vw);
+  height: min(82vh, 880px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.cs-doc-reader__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cs-space-2);
+  padding: var(--cs-space-2) var(--cs-space-3);
+  border-bottom: 1px solid var(--cs-line-hairline);
+  flex-shrink: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.cs-doc-reader__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.cs-doc-reader__tool {
+  padding: 6px 10px;
+  font-size: var(--cs-text-xs);
+}
+
+.cs-doc-reader__viewport {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.cs-doc-reader__stage {
+  width: min(680px, 88vw);
+  height: min(72vh, 760px);
+  transform-origin: center center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.cs-doc-reader__stage--dragging {
+  cursor: grabbing;
+}
+
+.cs-doc-reader__iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: var(--cs-radius-md);
+  background: var(--cs-space-bg-deep);
+}
+
+.cs-float-menu__link[data-active='true'] {
+  border: 1px solid rgba(140, 220, 255, 0.42);
+  background: rgba(40, 72, 112, 0.58);
+}

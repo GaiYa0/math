@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>曲率空间 · 阅读指南</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #060a14;
+        --text: #e4eefc;
+        --muted: rgba(198, 218, 242, 0.82);
+        --accent: #8cd8ff;
+      }
+      body {
+        margin: 0;
+        padding: 24px 28px 48px;
+        font-family:
+          'IBM Plex Sans',
+          'Segoe UI',
+          system-ui,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        font-size: 15px;
+      }
+      h1 {
+        font-size: 1.35rem;
+        margin: 0 0 0.5em;
+        letter-spacing: 0.06em;
+      }
+      h2 {
+        font-size: 1.05rem;
+        margin: 1.6em 0 0.45em;
+        color: var(--accent);
+      }
+      p {
+        margin: 0.55em 0;
+        color: var(--muted);
+      }
+      ul {
+        margin: 0.4em 0 0.6em;
+        padding-left: 1.25em;
+        color: var(--muted);
+      }
+      li {
+        margin: 0.35em 0;
+      }
+      code {
+        font-family: ui-monospace, monospace;
+        font-size: 0.92em;
+        background: rgba(30, 50, 88, 0.55);
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>曲率空间 · 零基础导读</h1>
+    <p>
+      欢迎。本页说明每个<strong>幕</strong>在做什么，以及如何操作界面。外层窗口内可对本文<strong>滚轮缩放</strong>、<strong>按住拖拽</strong>平移；也可用顶部「+/−」与「复位」。
+    </p>
+
+    <h2>怎么移动空间</h2>
+    <p>在主页画布上使用<strong>鼠标滚轮</strong>（或触控板纵向滑动）可沿叙事轨道切换幕。顶部中央的进度条反映当前位置。</p>
+
+    <h2>引子</h2>
+    <p>开场氛围与粒子场演示，帮助你感受「曲线周围」的视觉节奏；无需操作，滚动即可继续。</p>
+
+    <h2>κ 场</h2>
+    <p>观察曲线上的<strong>曲率 κ</strong>如何随形状变化；热力或色彩通常对应弯曲强弱，建立几何直觉。</p>
+
+    <h2>实验</h2>
+    <p>Bézier 实验区：拖拽控制点、调节底部<strong>参数坞</strong>的采样与热力等；公式预览与 WASM 采样联动。</p>
+
+    <h2>Frenet</h2>
+    <p>沿曲线查看<strong>切向 T</strong>与<strong>法向 N</strong>标架如何随弧长转动，理解速度与弯曲方向的关系。</p>
+
+    <h2>图谱</h2>
+    <p>概念节点的<strong>知识星系</strong>：可缩放、平移浏览；点击节点会记录探索进度。</p>
+
+    <h2>学习</h2>
+    <p>按叙事轨道分段讲解，适合循序阅读；可从实验区跳转回来对照几何。</p>
+
+    <h2>试炼</h2>
+    <p>小测验与分层挑战，巩固曲率相关判断；进度可在左侧 HUD「学习空间」中查看摘要。</p>
+
+    <h2>左侧「数学 HUD」</h2>
+    <p>可折叠面板内有遥测、曲率读数、曲线检视与学习摘要；按 <code>D</code> 可开关调试块（若工程已接线）。</p>
+
+    <h2>左上角菜单 ☰</h2>
+    <p>随时打开可<strong>跳转到任意幕</strong>；按钮悬停可看简短说明。</p>
+  </body>
+</html>

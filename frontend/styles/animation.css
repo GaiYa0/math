@@ -1,0 +1,70 @@
+@import './variables.css';
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --cs-motion-particles: 1;
+    --cs-motion-ui: 1;
+  }
+
+  @keyframes cs-float-y {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(0, -6px, 0);
+    }
+  }
+
+  @keyframes cs-pulse-opacity {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 0.92;
+    }
+  }
+
+  .cs-anim-float-slow {
+    animation: cs-float-y 7s ease-in-out infinite alternate;
+  }
+
+  .cs-anim-pulse-soft {
+    animation: cs-pulse-opacity 3.2s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cs-motion-particles: 0;
+    --cs-motion-ui: 0;
+  }
+
+  .cs-anim-float-slow,
+  .cs-anim-pulse-soft {
+    animation: none !important;
+  }
+}
+
+.cs-transition-opacity {
+  transition: opacity var(--cs-duration-mid) var(--cs-ease-out-expo);
+}
+
+.cs-transition-transform {
+  transition: transform var(--cs-duration-mid) var(--cs-ease-spring);
+}
+
+.cs-transition-blur {
+  transition: filter var(--cs-duration-slow) var(--cs-ease-out-expo);
+}
+
+.cs-motion-global {
+  transition-duration: calc(var(--cs-duration-mid) * var(--cs-motion-global, 1));
+  transition-timing-function: var(--cs-ease-out-expo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-motion-global {
+    transition-duration: 1ms !important;
+  }
+}

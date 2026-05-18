@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#060910" />
+    <meta name="cs-wasm-entry" content="./curvature_space.js" />
+    <title>曲率的本质</title>
+    <link data-trunk rel="rust" href="../Cargo.toml" data-wasm-opt="false" />
+    <link data-trunk rel="copy-dir" href="styles" />
+    <link data-trunk rel="copy-dir" href="assets" />
+    <link data-trunk rel="copy-dir" href="shaders" />
+    <link data-trunk rel="copy-dir" href="host-build" />
+    <link data-trunk rel="css" href="styles/base.css" />
+    <link data-trunk rel="css" href="styles/host-shell.css" />
+  </head>
+  <body class="cs-theme-root">
+    <div id="cs-root" aria-hidden="false">
+      <div id="cs-space-stage">
+        <div id="cs-canvas-stack" aria-hidden="true"></div>
+      </div>
+      <div id="cs-scene-root" role="presentation"></div>
+      <div id="cs-ui-root" aria-live="polite"></div>
+      <div id="cs-overlay-root"></div>
+    </div>
+    <script type="module" src="./host-build/curvature-host.js"></script>
+  </body>
+</html>

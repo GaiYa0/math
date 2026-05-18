@@ -1,0 +1,38 @@
+/**
+ * components：毛玻璃面板、按钮原子类（后续 Panel/HUD 组装）。
+ */
+@import './variables.css';
+
+.cs-glass-panel {
+  background: var(--cs-glass-bg);
+  border: 1px solid var(--cs-glass-border);
+  border-radius: var(--cs-radius-panel);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--cs-shadow-glow);
+}
+
+@supports not ((backdrop-filter: blur(1px))) {
+  .cs-glass-panel {
+    background: rgba(12, 18, 32, 0.92);
+  }
+}
+
+.cs-btn-ghost {
+  font: inherit;
+  cursor: pointer;
+  color: var(--cs-text-muted);
+  background: transparent;
+  border: 1px solid rgba(110, 181, 255, 0.35);
+  border-radius: calc(var(--cs-radius-panel) / 2);
+  padding: calc(var(--cs-space-unit) * 0.5) calc(var(--cs-space-unit) * 1.25);
+  transition:
+    color var(--cs-duration-fast) var(--cs-ease-out-expo),
+    border-color var(--cs-duration-fast) var(--cs-ease-out-expo),
+    background var(--cs-duration-fast) var(--cs-ease-out-expo);
+}
+
+.cs-btn-ghost:hover {
+  color: var(--cs-text-primary);
+  border-color: var(--cs-accent-cool);
+  background: rgba(110, 181, 255, 0.1);
+}
